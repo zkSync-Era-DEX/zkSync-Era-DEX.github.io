@@ -4,349 +4,359 @@
   
 
 
-   <!-- SEO / EEAT Meta Tags -->
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SEO / EEAT Meta Tags -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>zkSync Bridge — How to Bridge to zkSync Era, Fees, Wallet Setup (RPC/Chain ID), Finality &amp; Troubleshooting (2026)</title>
-  <meta name="description" content="zkSync Bridge guide (2026): what the official bridge is, how deposits/withdrawals work, fees &amp; gas, wallet setup (RPC/chain ID), explorers, finality/withdrawal delay, best practices, risks, and troubleshooting. Includes runbook, KPIs, and a deep FAQ.">
-  <meta name="author" content="Crypto Finance Experts">
-  <link rel="canonical" href="https://zksync-bridge.example.com/">
+<title>zkSync Era DEX — How DEX Trading Works, Fees, Pools, Wallet Setup & Troubleshooting (2026)</title>
+<meta name="description" content="zkSync Era DEX (2026): how DEX trading works on zkSync, pools/LPs, fees & gas, routing, wallet setup (RPC/chain ID), safety checks, and troubleshooting.">
+<meta name="author" content="Crypto Finance Experts">
+<link rel="canonical" href="https://zksync-era-dex.example.com/">
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="zklogo.png">
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="zklogo.png">
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="article">
-  <meta property="og:url" content="https://zksync-bridge.example.com/">
-  <meta property="og:title" content="zkSync Bridge — Fees, Wallet Setup, Finality &amp; Troubleshooting (2026)">
-  <meta property="og:description" content="Practical zkSync Bridge guide: bridge safely, fees, wallet setup, finality/withdrawals, explorers, and troubleshooting.">
-  <meta property="og:image" content="zksync.png">
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://zksync-era-dex.example.com/">
+<meta property="og:title" content="zkSync Era DEX — Fees, Pools, Wallet Setup & Troubleshooting (2026)">
+<meta property="og:description" content="Practical zkSync Era DEX guide: pools, fees, routing, approvals risk, explorer verification, and troubleshooting using source-of-truth checks.">
+<meta property="og:image" content="zksync.png">
 
-  <!-- Twitter Card -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://zksync-bridge.example.com/">
-  <meta property="twitter:title" content="zkSync Bridge — How to Bridge, Fees, Wallet Setup, Finality (2026)">
-  <meta property="twitter:description" content="Deep zkSync Bridge guide: deposit vs withdraw, finality timing, RPC/chain ID, explorers, safety checklist, and FAQs.">
-  <meta property="twitter:image" content="zksync.png">
+<!-- Twitter Card -->
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="https://zksync-era-dex.example.com/">
+<meta property="twitter:title" content="zkSync Era DEX — How to Trade, Fees, Pools, Wallet Setup (2026)">
+<meta property="twitter:description" content="Step-by-step DEX trading on zkSync Era: pools, fees, slippage, approvals, explorer verification, and common fixes.">
+<meta property="twitter:image" content="zksync.png">
 
-  <style>
-    :root{
-      /* zkSync-ish electric blue theme */
-      --primary:#2563FF;        /* electric blue */
-      --primary-600:#1D4BFF;
-      --primary-700:#1437D6;
-      --accent:#22D3EE;         /* cyan */
+<style>
+  :root{
+    /* zkSync-ish electric blue theme */
+    --primary:#2563FF;
+    --primary-600:#1D4BFF;
+    --primary-700:#1437D6;
+    --accent:#22D3EE;
 
-      --ink:#071021;            /* deep navy */
-      --muted:#475569;          /* slate-600 */
-      --muted-2:#64748B;        /* slate-500 */
+    --ink:#071021;
+    --muted:#475569;
+    --muted-2:#64748B;
 
-      --bg:#F6FAFF;             /* cool white */
-      --panel:#FFFFFF;
-      --panel-2:#F8FBFF;
-      --line:rgba(7,16,33,.10);
+    --bg:#F6FAFF;
+    --panel:#FFFFFF;
+    --panel-2:#F8FBFF;
+    --line:rgba(7,16,33,.10);
 
-      --ok:#16A34A;
-      --warn:#F59E0B;
-      --error:#DC2626;
+    --ok:#16A34A;
+    --warn:#F59E0B;
+    --error:#DC2626;
 
-      --shadow: 0 18px 44px rgba(7,16,33,.12);
-      --radius:14px;
-      --radius-lg:22px;
+    --shadow: 0 18px 44px rgba(7,16,33,.12);
+    --radius:14px;
+    --radius-lg:22px;
 
-      --gap:1.25rem;
-      --gap-lg:2rem;
-    }
+    --gap:1.25rem;
+    --gap-lg:2rem;
+  }
 
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
-      color:var(--muted);
-      background:
-        radial-gradient(900px 600px at 12% 0%, rgba(37,99,255,.14), transparent 60%),
-        radial-gradient(900px 600px at 90% 10%, rgba(34,211,238,.12), transparent 60%),
-        radial-gradient(900px 600px at 55% 85%, rgba(20,55,214,.10), transparent 60%),
-        linear-gradient(180deg, #FFFFFF 0%, var(--bg) 45%, #FFFFFF 100%);
-      line-height:1.65;
-      -webkit-font-smoothing:antialiased;
-      -moz-osx-font-smoothing:grayscale;
-    }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+    color:var(--muted);
+    background:
+      radial-gradient(900px 600px at 12% 0%, rgba(37,99,255,.14), transparent 60%),
+      radial-gradient(900px 600px at 90% 10%, rgba(34,211,238,.12), transparent 60%),
+      radial-gradient(900px 600px at 55% 85%, rgba(20,55,214,.10), transparent 60%),
+      linear-gradient(180deg, #FFFFFF 0%, var(--bg) 45%, #FFFFFF 100%);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
 
-    a{color:var(--primary); text-decoration:none}
-    a:hover{text-decoration:underline}
+  a{color:var(--primary); text-decoration:none}
+  a:hover{text-decoration:underline}
 
-    img{max-width:100%; height:auto; display:block}
-    .container{max-width:1100px; margin:0 auto; padding:0 1.25rem}
+  img{max-width:100%; height:auto; display:block}
+  .container{max-width:1100px; margin:0 auto; padding:0 1.25rem}
 
-    h1,h2,h3,h4{color:var(--ink); line-height:1.25; margin:0 0 .6rem}
-    h1{
-      font-size:clamp(2rem,4.5vw,3.1rem);
-      font-weight:950;
-      letter-spacing:.2px;
-    }
-    h2{
-      font-size:clamp(1.35rem,2.8vw,2rem);
-      margin-top:2.2rem;
-      padding-top:.6rem;
-      border-top:1px solid var(--line);
-    }
-    h3{
-      font-size:clamp(1.05rem,2.2vw,1.3rem);
-      color:#0B2A6B;
-      margin-top:1rem;
-    }
+  h1,h2,h3,h4{color:var(--ink); line-height:1.25; margin:0 0 .6rem}
+  h1{
+    font-size:clamp(2rem,4.5vw,3.1rem);
+    font-weight:950;
+    letter-spacing:.2px;
+  }
+  h2{
+    font-size:clamp(1.35rem,2.8vw,2rem);
+    margin-top:2.2rem;
+    padding-top:.6rem;
+    border-top:1px solid var(--line);
+  }
+  h3{
+    font-size:clamp(1.05rem,2.2vw,1.3rem);
+    color:#0B2A6B;
+    margin-top:1rem;
+  }
 
-    p,li,td,th{font-size:1rem}
-    .lead{font-size:1.125rem; color:#0B1220}
-    .muted{color:var(--muted)}
-    .muted-2{color:var(--muted-2)}
+  p,li,td,th{font-size:1rem}
+  .lead{font-size:1.125rem; color:#0B1220}
+  .muted{color:var(--muted)}
+  .muted-2{color:var(--muted-2)}
 
-    header.hero{
-      padding: clamp(2rem,6vw,4rem) 0;
-      background:
-        radial-gradient(700px 420px at 18% 10%, rgba(37,99,255,.18), transparent 60%),
-        radial-gradient(700px 420px at 90% 20%, rgba(34,211,238,.12), transparent 60%),
-        linear-gradient(180deg, rgba(7,16,33,.04), rgba(7,16,33,0) 55%);
-      border-bottom:1px solid var(--line);
-    }
+  header.hero{
+    padding: clamp(2rem,6vw,4rem) 0;
+    background:
+      radial-gradient(700px 420px at 18% 10%, rgba(37,99,255,.18), transparent 60%),
+      radial-gradient(700px 420px at 90% 20%, rgba(34,211,238,.12), transparent 60%),
+      linear-gradient(180deg, rgba(7,16,33,.04), rgba(7,16,33,0) 55%);
+    border-bottom:1px solid var(--line);
+  }
 
-    .hero-grid{
-      display:grid;
-      gap:var(--gap-lg);
-      grid-template-columns:1fr;
-      align-items:stretch;
-    }
+  .hero-grid{
+    display:grid;
+    gap:var(--gap-lg);
+    grid-template-columns:1fr;
+    align-items:stretch;
+  }
 
-    .hero-card{
-      background: linear-gradient(180deg, rgba(255,255,255,.94), rgba(248,251,255,.88));
-      border:1px solid var(--line);
-      border-radius:var(--radius-lg);
-      padding:clamp(1rem,3vw,1.75rem);
-      box-shadow:var(--shadow);
-      backdrop-filter: blur(8px);
-    }
+  .hero-card{
+    background: linear-gradient(180deg, rgba(255,255,255,.94), rgba(248,251,255,.88));
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    padding:clamp(1rem,3vw,1.75rem);
+    box-shadow:var(--shadow);
+    backdrop-filter: blur(8px);
+  }
 
-    .brand-row{
-      display:flex; align-items:center; gap:.9rem;
-      margin-bottom:.75rem
-    }
-    .brand-logo{
-      width:54px;
-      height:54px;
-      border-radius:14px;
-      border:1px solid var(--line);
-      background:rgba(37,99,255,.06);
-      padding:.35rem;
-      object-fit:contain;
-      box-shadow: 0 10px 22px rgba(7,16,33,.10);
-      flex:0 0 auto;
-    }
+  .brand-row{
+    display:flex; align-items:center; gap:.9rem;
+    margin-bottom:.75rem
+  }
+  .brand-logo{
+    width:54px;
+    height:54px;
+    border-radius:14px;
+    border:1px solid var(--line);
+    background:rgba(37,99,255,.06);
+    padding:.35rem;
+    object-fit:contain;
+    box-shadow: 0 10px 22px rgba(7,16,33,.10);
+    flex:0 0 auto;
+  }
 
-    /* SINGLE CTA — centered, big, attractive */
-    .cta-center{
-      display:flex;
-      justify-content:center;
-      margin-top: 1.1rem;
-    }
-    .cta{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap:.65rem;
-      background: linear-gradient(180deg, var(--primary), var(--primary-700));
-      color:white;
-      padding:1.10rem 2.45rem;
-      border-radius:16px;
-      font-weight:950;
-      letter-spacing:.2px;
-      font-size:1.12rem;
-      border:1px solid rgba(255,255,255,.28);
-      box-shadow:
-        0 18px 44px rgba(37,99,255,.22),
-        0 0 0 6px rgba(37,99,255,.10);
-      transform: translateZ(0);
-      transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
-      text-decoration:none;
-    }
-    .cta:hover{
-      text-decoration:none;
-      filter:brightness(1.05);
-      transform: translateY(-2px);
-      box-shadow:
-        0 22px 52px rgba(37,99,255,.26),
-        0 0 0 8px rgba(37,99,255,.12);
-    }
-    .cta:active{transform: translateY(0px); filter:brightness(.98);}
+  /* SINGLE CTA — centered, BIGGER, MORE ATTRACTIVE, NOT LINKED */
+  .cta-center{
+    display:flex;
+    justify-content:center;
+    margin-top: 1.1rem;
+  }
+  .cta{
+    appearance:none;
+    -webkit-appearance:none;
+    border:0;
+    cursor:default;
 
-    .note{
-      border-left:3px solid var(--primary);
-      padding:.85rem 1rem;
-      background:rgba(37,99,255,.06);
-      border-radius:12px;
-      color:#0B1220;
-      margin-top:1rem;
-    }
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:.7rem;
 
-    /* HERO IMAGE — framed, clean */
-    .hero-media{
-      position:relative;
-      border-radius:var(--radius-lg);
-      border:1px solid var(--line);
-      overflow:hidden;
-      box-shadow:var(--shadow);
-      background:rgba(255,255,255,.75);
-    }
-    .hero-media::before{
-      content:"";
-      display:block;
-      padding-top:56.25%; /* 16:9 */
-    }
-    .hero-img{
-      position:absolute;
-      inset:0;
-      width:100%;
-      height:100%;
-      object-fit:cover;
-    }
+    background:
+      radial-gradient(140% 180% at 30% 10%, rgba(34,211,238,.26), rgba(34,211,238,0) 55%),
+      linear-gradient(180deg, var(--primary), var(--primary-700));
 
-    section.step-guide{padding: clamp(2rem,6vw,3.5rem) 0}
-    .steps{display:grid; gap:var(--gap); grid-template-columns:1fr;}
-    .step{
-      background:linear-gradient(180deg, rgba(255,255,255,.94), rgba(248,251,255,.88));
-      border:1px solid var(--line);
-      border-radius:var(--radius);
-      padding:1.2rem;
-      box-shadow: 0 12px 26px rgba(7,16,33,.10);
-      transition:transform .2s ease, box-shadow .2s ease;
-    }
-    .step:hover{transform:translateY(-4px); box-shadow:0 18px 34px rgba(7,16,33,.14)}
-    .step .icon{
-      width:54px;height:54px;border-radius:50%;
-      display:inline-grid; place-items:center;
-      background:rgba(37,99,255,.10);
-      margin-bottom:.6rem;
-      color:#0B2A6B;
-      font-weight:950;
-      border:1px solid rgba(7,16,33,.10);
-    }
+    color:white;
+    padding:1.35rem 3.15rem;
+    border-radius:20px;
+    font-weight:950;
+    letter-spacing:.2px;
+    font-size:1.18rem;
 
-    main .card{
-      background:linear-gradient(180deg, rgba(255,255,255,.94), rgba(248,251,255,.88));
-      border:1px solid var(--line);
-      border-radius:var(--radius);
-      padding:1.25rem;
-      margin:1.25rem 0;
-      box-shadow: 0 12px 26px rgba(7,16,33,.10);
-    }
+    border:1px solid rgba(255,255,255,.30);
+    box-shadow:
+      0 26px 64px rgba(37,99,255,.26),
+      0 0 0 10px rgba(37,99,255,.12);
 
-    .grid-2{display:grid; gap:var(--gap); grid-template-columns:1fr;}
-    .toc{
-      border:1px solid var(--line);
-      background:linear-gradient(180deg, rgba(37,99,255,.06), rgba(255,255,255,.75));
-      border-radius:var(--radius);
-      padding:1rem;
-    }
-    .toc strong{color:#0B1220}
-    .toc ul{margin:.5rem 0 0; padding-left:1.1rem}
-    .toc li{margin:.25rem 0}
-    .toc a{font-weight:950}
+    text-decoration:none;
+    min-width:min(680px, 100%);
+    text-align:center;
 
-    table{width:100%; border-collapse:collapse; overflow:hidden; border-radius:12px}
-    th,td{padding:.9rem; border-bottom:1px solid var(--line)}
-    th{
-      background:rgba(37,99,255,.08);
-      color:#0B1220;
-      text-align:left
-    }
-    tr.highlight{background:rgba(37,99,255,.05)}
-    tr:hover{background:rgba(7,16,33,.02)}
+    transform: translateZ(0);
+    transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .cta::before{
+    content:"";
+    position:absolute;
+    inset:-2px;
+    background:
+      radial-gradient(600px 220px at 20% 0%, rgba(255,255,255,.22), rgba(255,255,255,0) 55%),
+      radial-gradient(520px 240px at 85% 30%, rgba(34,211,238,.18), rgba(34,211,238,0) 60%);
+    opacity:.95;
+    pointer-events:none;
+  }
+  .cta > span{position:relative; z-index:1}
+  .cta:hover{
+    filter:brightness(1.06);
+    transform: translateY(-2px);
+    box-shadow:
+      0 32px 78px rgba(37,99,255,.30),
+      0 0 0 12px rgba(37,99,255,.14);
+  }
+  .cta:active{transform: translateY(0px); filter:brightness(.99);}
 
-    code, .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
-    .inline-code{
-      display:inline-block;
-      padding:.15rem .35rem;
-      border-radius:8px;
-      border:1px solid var(--line);
-      background:rgba(7,16,33,.03);
-      color:#0B1220;
-      font-weight:900;
-    }
+  .note{
+    border-left:3px solid var(--primary);
+    padding:.85rem 1rem;
+    background:rgba(37,99,255,.06);
+    border-radius:12px;
+    color:#0B1220;
+    margin-top:1rem;
+  }
 
-    .callout-grid{
-      display:grid;
-      gap:var(--gap);
-      grid-template-columns:1fr;
-      margin-top: .75rem;
-    }
-    .mini{
-      background:rgba(7,16,33,.02);
-      border:1px solid var(--line);
-      border-radius:var(--radius);
-      padding:1rem;
-    }
-    .kpi-badges{
-      display:flex; flex-wrap:wrap; gap:.55rem; margin-top:.6rem;
-    }
-    .kpi-badges span{
-      border:1px solid rgba(37,99,255,.20);
-      background:rgba(37,99,255,.06);
-      color:#0B1220;
-      padding:.3rem .55rem;
-      border-radius:999px;
-      font-weight:950;
-      font-size:.9rem;
-    }
+  .hero-media{
+    position:relative;
+    border-radius:var(--radius-lg);
+    border:1px solid var(--line);
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    background:rgba(255,255,255,.75);
+  }
+  .hero-media::before{content:"";display:block;padding-top:56.25%;}
+  .hero-img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
 
-    /* SECONDARY IMAGE — do NOT stretch/crop */
-    .content-media{
-      width:100%;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      margin-top:14px;
+  section.step-guide{padding: clamp(2rem,6vw,3.5rem) 0}
+  .steps{display:grid; gap:var(--gap); grid-template-columns:1fr;}
+  .step{
+    background:linear-gradient(180deg, rgba(255,255,255,.94), rgba(248,251,255,.88));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:1.2rem;
+    box-shadow: 0 12px 26px rgba(7,16,33,.10);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .step:hover{transform:translateY(-4px); box-shadow:0 18px 34px rgba(7,16,33,.14)}
+  .step .icon{
+    width:54px;height:54px;border-radius:50%;
+    display:inline-grid; place-items:center;
+    background:rgba(37,99,255,.10);
+    margin-bottom:.6rem;
+    color:#0B2A6B;
+    font-weight:950;
+    border:1px solid rgba(7,16,33,.10);
+  }
 
-      border-radius:var(--radius);
-      border:1px solid var(--line);
-      box-shadow:var(--shadow);
-      background:rgba(255,255,255,.75);
-      padding:12px;
-    }
-    .content-img{
-      width:100%;
-      height:auto;
-      max-height:420px;
-      object-fit:contain; /* no stretching/cropping */
-      display:block;
-    }
+  main .card{
+    background:linear-gradient(180deg, rgba(255,255,255,.94), rgba(248,251,255,.88));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:1.25rem;
+    margin:1.25rem 0;
+    box-shadow: 0 12px 26px rgba(7,16,33,.10);
+  }
 
-    .eeat{
-      background:linear-gradient(180deg, rgba(37,99,255,.06), rgba(255,255,255,.75));
-      border:1px solid var(--line);
-      border-radius:var(--radius);
-      padding:1.25rem;
-      box-shadow: 0 12px 26px rgba(7,16,33,.10);
-    }
+  .grid-2{display:grid; gap:var(--gap); grid-template-columns:1fr;}
+  .toc{
+    border:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(37,99,255,.06), rgba(255,255,255,.75));
+    border-radius:var(--radius);
+    padding:1rem;
+  }
+  .toc strong{color:#0B1220}
+  .toc ul{margin:.5rem 0 0; padding-left:1.1rem}
+  .toc li{margin:.25rem 0}
+  .toc a{font-weight:950}
 
-    .faq-item{border-bottom:1px solid var(--line); padding: .9rem 0}
-    .faq-button{
-      all:unset; display:flex; justify-content:space-between; align-items:center;
-      width:100%; cursor:pointer; padding:.3rem 0;
-    }
-    .faq-button:focus-visible{outline:2px solid var(--primary)}
-    .faq-button h3{margin:0; font-weight:950}
-    .faq-content{max-height:0; overflow:hidden; transition:max-height .25s ease}
-    .faq-content.open{padding-top:.6rem}
-    .faq-plus{font-weight:950; color:#0B2A6B}
+  table{width:100%; border-collapse:collapse; overflow:hidden; border-radius:12px}
+  th,td{padding:.9rem; border-bottom:1px solid var(--line)}
+  th{
+    background:rgba(37,99,255,.08);
+    color:#0B1220;
+    text-align:left
+  }
+  tr.highlight{background:rgba(37,99,255,.05)}
+  tr:hover{background:rgba(7,16,33,.02)}
 
-    @media (min-width: 860px){
-      .steps{grid-template-columns: repeat(4, 1fr)}
-      .grid-2{grid-template-columns: 1fr 1fr}
-      .callout-grid{grid-template-columns: 1fr 1fr}
-    }
-  </style>
+  code, .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+
+  .callout-grid{
+    display:grid;
+    gap:var(--gap);
+    grid-template-columns:1fr;
+    margin-top: .75rem;
+  }
+  .mini{
+    background:rgba(7,16,33,.02);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:1rem;
+  }
+  .kpi-badges{
+    display:flex; flex-wrap:wrap; gap:.55rem; margin-top:.6rem;
+  }
+  .kpi-badges span{
+    border:1px solid rgba(37,99,255,.20);
+    background:rgba(37,99,255,.06);
+    color:#0B1220;
+    padding:.3rem .55rem;
+    border-radius:999px;
+    font-weight:950;
+    font-size:.9rem;
+  }
+
+  .content-media{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-top:14px;
+    border-radius:var(--radius);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    background:rgba(255,255,255,.75);
+    padding:12px;
+  }
+  .content-img{
+    width:100%;
+    height:auto;
+    max-height:420px;
+    object-fit:contain;
+    display:block;
+  }
+
+  .eeat{
+    background:linear-gradient(180deg, rgba(37,99,255,.06), rgba(255,255,255,.75));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:1.25rem;
+    box-shadow: 0 12px 26px rgba(7,16,33,.10);
+  }
+
+  .faq-item{border-bottom:1px solid var(--line); padding: .9rem 0}
+  .faq-button{
+    all:unset; display:flex; justify-content:space-between; align-items:center;
+    width:100%; cursor:pointer; padding:.3rem 0;
+  }
+  .faq-button:focus-visible{outline:2px solid var(--primary)}
+  .faq-button h3{margin:0; font-weight:950}
+  .faq-content{max-height:0; overflow:hidden; transition:max-height .25s ease}
+  .faq-content.open{padding-top:.6rem}
+  .faq-plus{font-weight:950; color:#0B2A6B}
+
+  @media (min-width: 860px){
+    .steps{grid-template-columns: repeat(4, 1fr)}
+    .grid-2{grid-template-columns: 1fr 1fr}
+    .callout-grid{grid-template-columns: 1fr 1fr}
+  }
+</style>
 </head>
 
 <body>
@@ -358,68 +368,67 @@
         <img class="brand-logo" src="zklogo.png" alt="zkSync logo">
         <div>
           <div class="muted" style="font-weight:950; letter-spacing:.2px;">Operational Guide</div>
-          <div class="muted-2" style="font-size:.95rem;">Official Bridge • Fees • Wallet Setup • Finality • Troubleshooting</div>
+          <div class="muted-2" style="font-size:.95rem;">zkSync Era DEX • Pools • Fees • Slippage • Troubleshooting</div>
         </div>
       </div>
 
-      <h1> hookup - Official zkSync Bridge</h1>
-      <h1>zkSync Bridge</h1>
+      <h1>zkSync Era DEX</h1>
       <p class="lead">
-        This is a practical, security-first guide to the <strong>zkSync Bridge</strong>: how to bridge funds between Ethereum and
-        <strong>zkSync Era</strong>, what you pay (fees + gas), how to set up your wallet (RPC / Chain ID),
-        how long withdrawals can take (finality / withdrawal delay), and how to troubleshoot the most common
-        “missing funds / stuck transfer” scenarios.
+        This is a practical, security-first guide to the <strong>zkSync Era DEX</strong> landscape: how decentralized exchanges work on zkSync Era,
+        how pools and routing affect price impact, what you pay (gas + pool fees + slippage),
+        how to set up your wallet (RPC / Chain ID), and how to troubleshoot common “failed trade / wrong token / stuck approval” issues
+        using explorers as the source of truth.
       </p>
 
-      <!-- ONE CENTERED BUTTON -->
+      <!-- ONE CENTERED BUTTON (BIGGER + NO LINK) -->
       <div class="cta-center">
-        <a href="https://portal.zksync.io/bridge/" class="cta" aria-label="Open zkSync Bridge">
-          Open zkSync Bridge
-        </a>
+        <button class="cta" type="button" aria-label="Open zkSync Era DEX (no link)">
+          <span>Open zkSync Era DEX</span>
+        </button>
       </div>
 
       <div class="note">
-        <strong>Quick rule:</strong> bridge a small test amount first. Most losses come from fake sites,
-        wrong network selection, or signing approvals you don’t understand.
+        <strong>Quick rule:</strong> verify the token contract on the explorer and start with a small test trade.
+        Most losses come from fake tokens, thin liquidity, and risky approvals.
       </div>
     </div>
 
     <div class="hero-media" aria-hidden="true">
-      <img class="hero-img" src="zksync.png" alt="zkSync Bridge hero image">
+      <img class="hero-img" src="zksync.png" alt="zkSync Era DEX hero image">
     </div>
   </div>
 </header>
 
 <section class="step-guide" aria-labelledby="how-works">
   <div class="container">
-    <h2 id="how-works">zkSync Bridge Workflow: Add Network → Deposit → Use → Verify → Withdraw</h2>
+    <h2 id="how-works">zkSync Era DEX Workflow: Fund → Choose Venue → Approve → Set Slippage → Trade → Verify</h2>
     <div class="steps" role="list">
       <article class="step" role="listitem">
         <div class="icon">①</div>
-        <h3>Add zkSync Era network settings (RPC + Chain ID)</h3>
+        <h3>Fund your zkSync Era wallet (ETH for gas)</h3>
         <p>
-          Configure your wallet using official zkSync Era parameters. This prevents wrong-network transfers and explorer confusion.
+          Keep enough ETH for approvals, trades, retries, and revokes. “Gas-poor” accounts fail more often than people expect.
         </p>
       </article>
       <article class="step" role="listitem">
         <div class="icon">②</div>
-        <h3>Deposit via the official zkSync Bridge (test first)</h3>
+        <h3>Choose the venue (direct DEX vs aggregator routing)</h3>
         <p>
-          Use the official bridge UI, confirm the destination is zkSync Era, and send a small test deposit before scaling up.
+          Deep pools reduce price impact. Aggregators can improve routing when liquidity is fragmented across venues.
         </p>
       </article>
       <article class="step" role="listitem">
         <div class="icon">③</div>
-        <h3>Verify status with explorers (source of truth)</h3>
+        <h3>Approve carefully (limit allowances)</h3>
         <p>
-          Wallet and bridge UIs can lag. Use a zkSync explorer to confirm deposits, token contracts, and transaction success.
+          DEX approvals are a security surface. Prefer limited approvals and revoke old allowances periodically.
         </p>
       </article>
       <article class="step" role="listitem">
         <div class="icon">④</div>
-        <h3>Withdraw safely (finality / withdrawal delay matters)</h3>
+        <h3>Control slippage and verify contracts</h3>
         <p>
-          L2 → L1 withdrawals can require waiting for finality/processing. Keep ETH for L1 gas and plan for time delays.
+          Don’t “solve” bad routes by cranking slippage. Verify the token contract and re-check price impact before confirming.
         </p>
       </article>
     </div>
@@ -429,325 +438,309 @@
 <main class="container" role="main">
 
   <section class="card toc" aria-label="Table of Contents">
-    <strong>On this page (zkSync Bridge):</strong>
+    <strong>On this page (zkSync Era DEX):</strong>
     <ul>
-      <li><a href="#overview">zkSync Bridge overview (what it is &amp; who it’s for)</a></li>
-      <li><a href="#deposit-withdraw">zkSync Bridge deposits vs withdrawals (what’s different)</a></li>
-      <li><a href="#fees">zkSync Bridge fees: what you pay (and what you forget)</a></li>
-      <li><a href="#wallet">zkSync Bridge wallet setup: RPC, chain ID, explorer</a></li>
-      <li><a href="#finality">zkSync Bridge finality &amp; withdrawal delay: how long does it take?</a></li>
-      <li><a href="#verify">zkSync Bridge verification: explorers and checks</a></li>
-      <li><a href="#best-practices">zkSync Bridge best practices: security checklist</a></li>
-      <li><a href="#troubleshooting">zkSync Bridge troubleshooting</a></li>
-      <li><a href="#eeat">zkSync Bridge authoritative sources (EEAT)</a></li>
-      <li><a href="#faq">zkSync Bridge FAQ (deep)</a></li>
+      <li><a href="#overview">Overview: what “zkSync Era DEX” means</a></li>
+      <li><a href="#fees">Fees: gas, pool fees, slippage, and price impact</a></li>
+      <li><a href="#liquidity">Liquidity & pools: why trades get worse</a></li>
+      <li><a href="#wallet">Wallet setup: RPC, chain ID, explorer</a></li>
+      <li><a href="#verify">Verification: explorer checks & contract hygiene</a></li>
+      <li><a href="#best-practices">Best practices: approvals & safety checklist</a></li>
+      <li><a href="#troubleshooting">Troubleshooting</a></li>
+      <li><a href="#eeat">Authoritative sources (EEAT)</a></li>
+      <li><a href="#faq">FAQ</a></li>
     </ul>
   </section>
 
   <section class="card" id="overview">
-    <h2>zkSync Bridge Overview: What the zkSync Bridge Is (and Why It Matters)</h2>
+    <h2>zkSync Era DEX Overview: Pools, Routing, and Execution Quality</h2>
     <p>
-      The <strong>zkSync Bridge</strong> is the official bridge for moving assets between Ethereum and <strong>zkSync Era</strong>.
-      It is the “default safe path” because it’s maintained by the zkSync ecosystem and documented in official resources.
-      Use it when you want a clear verification trail (tx hash → explorer → balance) and a predictable support flow.
+      “<strong>zkSync Era DEX</strong>” generally refers to decentralized exchange trading on zkSync Era via liquidity pools and router contracts.
+      Your execution quality depends on pool depth, route complexity, and how you manage slippage and approvals.
+      Always verify token contracts and transaction status on the zkSync explorer before retrying or increasing slippage.
     </p>
 
     <div class="callout-grid" role="list">
       <div class="mini" role="listitem">
-        <h3>Best use-case for the zkSync Bridge</h3>
+        <h3>What “good execution” looks like</h3>
         <p class="muted">
-          You want the official on-ramp to zkSync Era for apps, swaps, or simple transfers with minimal third-party risk.
+          Low price impact, predictable routing, and confirmation on explorer matching what the UI claims.
         </p>
         <div class="kpi-badges">
-          <span>Official route</span><span>Explorer-verifiable</span><span>Operational clarity</span>
+          <span>Low impact</span><span>Clear route</span><span>Explorer match</span>
         </div>
       </div>
 
       <div class="mini" role="listitem">
-        <h3>zkSync Bridge trade-offs</h3>
+        <h3>Most common DEX failure modes</h3>
         <p class="muted">
-          You still pay L1 gas, and withdrawals may take time (finality/processing). Always plan the exit path before depositing.
+          Thin liquidity, wrong token contracts, slippage too tight, and bad approvals hygiene.
         </p>
         <div class="kpi-badges">
-          <span>L1 gas costs</span><span>Withdrawal timing</span><span>Plan exits</span>
+          <span>Thin pools</span><span>Fake tokens</span><span>Approvals</span>
         </div>
       </div>
     </div>
 
     <div class="note">
-      <strong>Operational truth:</strong> if you can’t verify it on an explorer, don’t assume it happened.
-      “Explorer-first” eliminates most bridging panic.
+      <strong>Explorer-first:</strong> if the DEX UI disagrees with your wallet, trust the explorer and the token contract data.
     </div>
 
     <div class="content-media">
-      <img class="content-img" src="zksync2.png" alt="zkSync Bridge secondary image">
+      <img class="content-img" src="zksync2.png" alt="zkSync Era DEX secondary image">
     </div>
   </section>
 
-  <section class="card" id="deposit-withdraw">
-    <h2>zkSync Bridge Deposits vs Withdrawals: What’s Different (and Why Users Get Stuck)</h2>
+  <section class="card" id="fees">
+    <h2>zkSync Era DEX Fees: Gas + Pool Fee + Slippage + Price Impact</h2>
     <p>
-      The <strong>zkSync Bridge</strong> has two main directions:
-      <strong>Ethereum → zkSync Era (deposit)</strong> and <strong>zkSync Era → Ethereum (withdraw)</strong>.
-      Deposits typically feel faster because you’re moving into L2; withdrawals require L2 finality and L1 execution steps.
+      DEX trading cost is not a single number. Total cost includes zkSync gas for approvals/trades, pool/LP fees, and execution loss
+      from slippage/price impact. Low gas is nice—but liquidity determines your real outcome.
     </p>
 
-    <table aria-label="Deposits vs withdrawals on zkSync Bridge">
+    <table aria-label="zkSync Era DEX cost drivers">
       <thead>
         <tr>
-          <th>Direction</th>
-          <th>What happens</th>
-          <th>Common user mistake</th>
+          <th>Cost driver</th>
+          <th>What it is</th>
+          <th>How to reduce it</th>
         </tr>
       </thead>
       <tbody>
         <tr class="highlight">
-          <td>Deposit (L1 → L2)</td>
-          <td>Funds are made available on zkSync Era after confirmations</td>
-          <td>Wallet stays on Ethereum, user thinks funds are missing</td>
+          <td>zkSync gas</td>
+          <td>Network fee for approvals and swaps</td>
+          <td>Avoid repeated failures, keep wallet/RPC stable, batch actions</td>
         </tr>
         <tr>
-          <td>Withdraw (L2 → L1)</td>
-          <td>Requires finality/processing before funds arrive on Ethereum</td>
-          <td>Assuming it’s instant; not keeping ETH for L1 gas</td>
+          <td>Pool/LP fee</td>
+          <td>Fee charged by the pool/DEX</td>
+          <td>Compare venues/fee tiers, prefer deep pools</td>
+        </tr>
+        <tr class="highlight">
+          <td>Slippage</td>
+          <td>Max allowed price movement during execution</td>
+          <td>Use reasonable slippage; avoid volatile moments for size</td>
+        </tr>
+        <tr>
+          <td>Price impact</td>
+          <td>Movement caused by your trade size vs liquidity</td>
+          <td>Split trades, route via deeper pools, consider aggregator routing</td>
         </tr>
       </tbody>
     </table>
 
     <div class="note">
-      <strong>Rule:</strong> every bridge action has two proofs: origin-chain tx and destination-chain state. Verify both.
+      <strong>Practical rule:</strong> if price impact is high, change route or reduce size before increasing slippage.
     </div>
   </section>
 
-  <section class="card" id="fees">
-    <h2>zkSync Bridge Fees: What You Pay (and the Costs People Forget)</h2>
+  <section class="card" id="liquidity">
+    <h2>Liquidity & Pools on zkSync Era DEX: Why Trades Get Worse Than Quotes</h2>
     <p>
-      With the <strong>zkSync Bridge</strong>, your real total cost usually includes:
-      (1) Ethereum gas for L1 actions, (2) zkSync Era gas for L2 actions, and (3) any bridge-related execution costs.
-      For small transfers, L1 gas can dominate.
+      Quotes are snapshots. Execution depends on pool depth and what happens between your quote and confirmation.
+      Thin liquidity amplifies price impact and makes slippage settings more sensitive.
     </p>
 
-    <ul>
-      <li><strong>L1 gas (Ethereum):</strong> approvals, deposits, and some withdrawal-related steps.</li>
-      <li><strong>L2 gas (zkSync Era):</strong> transfers, swaps, approvals on zkSync Era.</li>
-      <li><strong>Operational buffer:</strong> keep extra ETH for retries (approve, resend, revoke, withdraw finalize).</li>
-    </ul>
+    <div class="callout-grid">
+      <div class="mini">
+        <h3>Signals of thin liquidity</h3>
+        <ul>
+          <li>High price impact even for moderate size</li>
+          <li>Large spread between routes/venues</li>
+          <li>Frequent swap reverts with tight slippage</li>
+          <li>Token has many lookalike contracts</li>
+        </ul>
+      </div>
+      <div class="mini">
+        <h3>Safer execution tactics</h3>
+        <ul>
+          <li>Split large trades into smaller chunks</li>
+          <li>Prefer deeper pools and fewer hops</li>
+          <li>Verify token contract + pool address</li>
+          <li>Use incremental slippage changes (small steps)</li>
+        </ul>
+      </div>
+    </div>
 
     <div class="note">
-      <strong>Practical tip:</strong> “cheap L2” doesn’t remove “expensive L1”. Plan for L1 gas if you will withdraw later.
+      <strong>Operational tip:</strong> treat “illiquid tokens” as higher-risk until you can verify contracts and pool depth.
     </div>
   </section>
 
   <section class="card" id="wallet">
-    <h2>zkSync Bridge Wallet Setup: RPC, Chain ID, Currency, Explorer</h2>
+    <h2>zkSync Era DEX Wallet Setup: RPC, Chain ID, Currency, Explorer</h2>
     <p>
-      Set up <strong>zkSync Era Mainnet</strong> using official network details. This prevents wrong-chain deposits and broken explorer links.
+      Configure zkSync Era correctly so trades sign and broadcast to the right chain and you can verify everything on the explorer.
     </p>
 
-    <table aria-label="zkSync Era network parameters">
+    <table aria-label="zkSync Era network parameters for DEX trading">
       <thead>
         <tr>
           <th>Parameter</th>
           <th>Value</th>
-          <th>Why it matters for zkSync Bridge</th>
+          <th>Why it matters</th>
         </tr>
       </thead>
       <tbody>
         <tr class="highlight">
           <td>Network name</td>
           <td>zkSync Era Mainnet</td>
-          <td>So you don’t confuse networks</td>
+          <td>Prevents chain confusion in wallet</td>
         </tr>
         <tr>
           <td>RPC URL</td>
           <td><span class="mono">https://mainnet.era.zksync.io</span></td>
-          <td>Stable endpoint used in official docs</td>
+          <td>Baseline endpoint for correct routing</td>
         </tr>
         <tr>
           <td>Chain ID</td>
           <td><span class="mono">324</span></td>
-          <td>Critical for correct routing</td>
+          <td>Ensures signing targets zkSync Era</td>
         </tr>
         <tr>
           <td>Currency symbol</td>
           <td>ETH</td>
-          <td>Gas token for zkSync Era</td>
+          <td>Gas token on zkSync Era</td>
         </tr>
         <tr>
-          <td>Block explorer</td>
+          <td>Explorer</td>
           <td><span class="mono">https://explorer.zksync.io</span></td>
-          <td>Verification source of truth</td>
+          <td>Source of truth for tx + contracts</td>
         </tr>
       </tbody>
     </table>
 
     <div class="note">
-      <strong>Safety:</strong> don’t copy RPC settings from random lists. Use official zkSync docs and the official explorer.
-    </div>
-  </section>
-
-  <section class="card" id="finality">
-    <h2>zkSync Bridge Finality &amp; Withdrawal Delay: How Long Does a zkSync Bridge Withdrawal Take?</h2>
-    <p>
-      <strong>zkSync Bridge</strong> withdrawals (L2 → L1) are not “instant”. They depend on batch finalization and Ethereum verification.
-      Official zkSync docs describe finality on the order of hours and note that finalization timing depends on network conditions,
-      proof generation, and batch aggregation behavior.
-    </p>
-
-    <div class="callout-grid">
-      <div class="mini">
-        <h3>What you should expect</h3>
-        <p class="muted">
-          Treat withdrawals as a timed process, not a single click. If you need instant liquidity, plan alternatives before depositing.
-        </p>
-        <div class="kpi-badges">
-          <span>Time-based</span><span>Batch finality</span><span>L1 verification</span>
-        </div>
-      </div>
-      <div class="mini">
-        <h3>Why timing varies</h3>
-        <p class="muted">
-          Finality depends on proof generation and Ethereum execution windows. During congestion, timelines may extend.
-        </p>
-        <div class="kpi-badges">
-          <span>Network load</span><span>Proof time</span><span>Aggregation</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="note">
-      <strong>Operational rule:</strong> don’t start a withdrawal when you “must have” funds within minutes. Withdrawals are scheduling, not panic.
+      <strong>Safety:</strong> if you add tokens manually, only use contract addresses from the explorer (and cross-check).
     </div>
   </section>
 
   <section class="card" id="verify">
-    <h2>zkSync Bridge Verification: Explorers and Checks (Deposit/Withdraw)</h2>
+    <h2>zkSync Era DEX Verification: Contract Hygiene and Explorer Checks</h2>
     <p>
-      If anything looks wrong in the <strong>zkSync Bridge</strong>, verify with explorers first.
-      For zkSync Era, the primary official explorer is the zkSync Era Block Explorer.
+      If a trade fails or yields an unexpected token, verify the token contract, router/pool contracts, and the transaction status on the explorer.
+      This prevents repeat mistakes and reduces exposure to scam contracts.
     </p>
 
     <div class="grid-2">
       <div class="mini">
-        <h3>zkSync Era Block Explorer</h3>
+        <h3>zkSync Era Explorer</h3>
         <p class="muted">
-          Check tx status, token transfers, contract logs.
+          Confirm swap tx status, token contracts, and balance changes.
           <br>
           <a href="https://explorer.zksync.io/" target="_blank" rel="noopener nofollow">Open zkSync Explorer</a>
         </p>
       </div>
       <div class="mini">
-        <h3>Ethereum Explorer (Etherscan)</h3>
+        <h3>Allowance management</h3>
         <p class="muted">
-          For deposit approvals, L1 deposit tx, and withdrawal finalization steps—verify on Ethereum.
+          Review and revoke allowances after experimentation with new DEX routers.
+          <br>
+          <a href="https://revoke.cash/" target="_blank" rel="noopener nofollow">Open Revoke.cash</a>
         </p>
       </div>
     </div>
 
     <div class="note" style="margin-top:1rem;">
-      <strong>Fast debug:</strong> address → token transfers → confirm chain (zkSync vs Ethereum) → confirm token contract → confirm final status.
+      <strong>Fast debug:</strong> tx hash → status → token contracts → transfers tab → final balances.
     </div>
   </section>
 
   <section class="card" id="best-practices">
-    <h2>zkSync Bridge Best Practices: Security, Approvals, and Hygiene</h2>
+    <h2>zkSync Era DEX Best Practices: Approvals, Routing, and Trade Safety</h2>
     <ul>
-      <li><strong>Use bookmarks</strong> for the official zkSync Bridge and official docs (avoid ads and clones).</li>
-      <li><strong>Test deposit first</strong> on new wallets/devices/browsers.</li>
-      <li><strong>Wallet separation:</strong> vault (hardware) vs daily dApp wallet.</li>
-      <li><strong>Minimal approvals:</strong> avoid unlimited allowances when possible; revoke stale approvals.</li>
-      <li><strong>Keep buffers:</strong> ETH for L1 gas and ETH for zkSync Era gas (plus retries).</li>
-      <li><strong>Explorer-first mindset:</strong> UI ≠ truth; explorers ≈ truth.</li>
+      <li><strong>Start with a test trade</strong> on new pools and tokens.</li>
+      <li><strong>Prefer deeper liquidity</strong> and fewer hops for size.</li>
+      <li><strong>Keep approvals limited</strong> and revoke stale allowances.</li>
+      <li><strong>Watch price impact</strong> before increasing slippage.</li>
+      <li><strong>Keep ETH buffers</strong> for retries, revokes, and exits.</li>
+      <li><strong>Explorer-first mindset</strong> when the UI disagrees.</li>
     </ul>
 
     <div class="note">
-      <strong>Most avoidable loss:</strong> malicious approvals + fake sites. Slow down and verify domain + contract addresses.
+      <strong>Biggest avoidable risk:</strong> fake tokens + unlimited approvals. Verify contracts before you sign.
     </div>
   </section>
 
   <section class="card" id="troubleshooting">
-    <h2>zkSync Bridge Troubleshooting: Common Issues and Fixes</h2>
+    <h2>zkSync Era DEX Troubleshooting: Common Issues and Fixes</h2>
 
-    <h3>“Funds missing after zkSync Bridge deposit”</h3>
+    <h3>“Swap failed / reverted”</h3>
     <ul>
-      <li>Switch your wallet to <strong>zkSync Era</strong> network and refresh.</li>
-      <li>Check your address on the zkSync explorer; confirm the deposit tx exists and succeeded.</li>
-      <li>If tokens don’t appear, verify the token contract and add the token manually (only if verified on explorer).</li>
+      <li>Slippage may be too tight or liquidity changed between quote and execution.</li>
+      <li>Confirm you have enough ETH for gas (approval + trade).</li>
+      <li>Try a different route/venue; reduce size if price impact is high.</li>
     </ul>
 
-    <h3>“Withdrawal is pending / not received on Ethereum”</h3>
+    <h3>“Approval succeeded but trade won’t execute”</h3>
     <ul>
-      <li>Confirm the withdrawal request on zkSync explorer.</li>
-      <li>Understand finality/processing time; withdrawals can take hours depending on conditions.</li>
-      <li>Make sure you still have ETH on Ethereum for any finalize/execution costs if required by your flow.</li>
+      <li>Refresh UI / reconnect wallet; RPC caching can desync state.</li>
+      <li>Verify allowance and token decimals on the explorer.</li>
+      <li>Re-approve with a limited amount if needed.</li>
     </ul>
 
-    <h3>“Transaction shows success on explorer but wallet is wrong”</h3>
+    <h3>“Received the wrong token”</h3>
     <ul>
-      <li>It’s usually RPC/UI caching. Switch RPC, reconnect wallet, clear site data, or try another browser.</li>
-      <li>Trust explorer data over wallet UI in the moment.</li>
+      <li>Verify the token contract address immediately on the explorer.</li>
+      <li>Cross-check the token on reputable analytics before interacting further.</li>
+      <li>Stop and avoid granting new approvals until verified.</li>
     </ul>
 
     <div class="note">
-      <strong>Golden rule:</strong> if explorer says “success”, your funds are not “gone” — it’s almost always a chain/account/UI mismatch.
+      <strong>Golden rule:</strong> if the final token contract is wrong, treat it as potentially malicious until verified.
     </div>
   </section>
 
   <section class="eeat" id="eeat" aria-labelledby="eeat-title">
-    <h2 id="eeat-title">zkSync Bridge Authoritative Sources &amp; References (EEAT)</h2>
-    <p>Use these official and high-quality sources for zkSync Bridge verification and accurate network settings:</p>
+    <h2 id="eeat-title">zkSync Era DEX Authoritative Sources & References (EEAT)</h2>
+    <p>Unique, reputable references for zkSync Era DEX trading, liquidity context, and security:</p>
 
-    <h3>Official zkSync Bridge / Portal</h3>
+    <h3>Official zkSync (network + explorer)</h3>
     <ul>
-      <li><a href="https://portal.zksync.io/bridge/" target="_blank" rel="noopener nofollow">zkSync Portal — Bridge</a></li>
-      <li><a href="https://bridge.zksync.io/" target="_blank" rel="noopener nofollow">zkSync Bridge (alternate entry)</a></li>
-      <li><a href="https://zksync.io/" target="_blank" rel="noopener nofollow">zkSync — Official Site</a></li>
+      <li><a href="https://zksync.io/" target="_blank" rel="noopener nofollow">zkSync — Official site</a></li>
+      <li><a href="https://docs.zksync.io/" target="_blank" rel="noopener nofollow">zkSync Documentation</a></li>
+      <li><a href="https://explorer.zksync.io/" target="_blank" rel="noopener nofollow">zkSync Era Explorer</a></li>
+      <li><a href="https://portal.zksync.io/" target="_blank" rel="noopener nofollow">zkSync Portal</a></li>
     </ul>
 
-    <h3>Official zkSync Docs (Network + Finality)</h3>
+    <h3>DEX market structure & routing (unique set)</h3>
     <ul>
-      <li><a href="https://docs.zksync.io/zksync-network/zksync-era/network-details" target="_blank" rel="noopener nofollow">Network details (RPC, Chain ID, Explorer)</a></li>
-      <li><a href="https://docs.zksync.io/zksync-protocol/rollup/finality" target="_blank" rel="noopener nofollow">Finality (how long until L1 verification)</a></li>
-      <li><a href="https://docs.zksync.io/zksync-protocol/security/withdrawal-delay" target="_blank" rel="noopener nofollow">Withdrawal delay (security timing)</a></li>
-      <li><a href="https://docs.zksync.io/zksync-network/tooling/block-explorers" target="_blank" rel="noopener nofollow">Block explorers (official)</a></li>
+      <li><a href="https://docs.uniswap.org/" target="_blank" rel="noopener nofollow">Uniswap Docs — AMM basics & pricing model</a></li>
+      <li><a href="https://www.paradigm.xyz/writing/automated-market-makers" target="_blank" rel="noopener nofollow">Paradigm — AMM primer (market mechanics)</a></li>
+      <li><a href="https://coinmetrics.io/" target="_blank" rel="noopener nofollow">Coin Metrics — market data & research</a></li>
     </ul>
 
-    <h3>Explorers</h3>
+    <h3>Token/pool verification & security (unique set)</h3>
     <ul>
-      <li><a href="https://explorer.zksync.io/" target="_blank" rel="noopener nofollow">zkSync Era Block Explorer</a></li>
-      <li><a href="https://zksync.blockscout.com/" target="_blank" rel="noopener nofollow">Blockscout (zkSync Era)</a></li>
-    </ul>
-
-    <h3>Security hygiene</h3>
-    <ul>
-      <li><a href="https://ethereum.org/guides/how-to-revoke-token-access/" target="_blank" rel="noopener nofollow">Ethereum.org — Revoke token approvals</a></li>
-      <li><a href="https://revoke.cash/" target="_blank" rel="noopener nofollow">Revoke.cash — Allowance management</a></li>
-      <li><a href="https://blog.openzeppelin.com/" target="_blank" rel="noopener nofollow">OpenZeppelin — Smart contract security</a></li>
+      <li><a href="https://tokenlists.org/" target="_blank" rel="noopener nofollow">Token Lists — token list standard (verification hygiene)</a></li>
+      <li><a href="https://chainlist.org/" target="_blank" rel="noopener nofollow">Chainlist — network parameter cross-check</a></li>
+      <li><a href="https://www.trailofbits.com/" target="_blank" rel="noopener nofollow">Trail of Bits — security research & guidance</a></li>
     </ul>
 
     <div class="note">
-      <strong>About:</strong> Prepared by Crypto Finance Experts as a security-first knowledge base for <em>zkSync Bridge</em>.
+      <strong>About:</strong> Prepared by Crypto Finance Experts as a security-first knowledge base for <em>zkSync Era DEX</em>.
     </div>
   </section>
 
   <section class="card faq-section" aria-labelledby="faq">
-    <h2 id="faq">zkSync Bridge FAQ: The Most Asked Questions (2026)</h2>
+    <h2 id="faq">zkSync Era DEX FAQ: The Most Asked Questions (2026)</h2>
 
     <div class="faq-item">
       <button class="faq-button" aria-expanded="false" aria-controls="f1" id="b1">
-        <h3>What is the official zkSync Bridge?</h3><span class="faq-plus">+</span>
+        <h3>What does “zkSync Era DEX” mean?</h3><span class="faq-plus">+</span>
       </button>
       <div id="f1" class="faq-content" role="region" aria-labelledby="b1">
-        <p>The official <strong>zkSync Bridge</strong> is available via the zkSync Portal bridge. Always use bookmarked official URLs to avoid phishing.</p>
+        <p><strong>zkSync Era DEX</strong> refers to decentralized exchange trading on zkSync Era via liquidity pools and router contracts. Always verify token contracts and tx status on the explorer.</p>
       </div>
     </div>
 
     <div class="faq-item">
       <button class="faq-button" aria-expanded="false" aria-controls="f2" id="b2">
-        <h3>What network does the zkSync Bridge use?</h3><span class="faq-plus">+</span>
+        <h3>What fees do I pay on a DEX on zkSync Era?</h3><span class="faq-plus">+</span>
       </button>
       <div id="f2" class="faq-content" role="region" aria-labelledby="b2">
-        <p>The zkSync Bridge commonly bridges between <strong>Ethereum</strong> and <strong>zkSync Era Mainnet</strong> (EVM). Confirm the target network in the UI before signing.</p>
+        <p>You pay zkSync gas for transactions, pool/LP fees, and you can lose value through slippage and price impact depending on liquidity.</p>
       </div>
     </div>
 
@@ -756,115 +749,34 @@
         <h3>What is the zkSync Era chain ID?</h3><span class="faq-plus">+</span>
       </button>
       <div id="f3" class="faq-content" role="region" aria-labelledby="b3">
-        <p>The zkSync Era Mainnet chain ID is <strong>324</strong>. Only trust official docs for network parameters.</p>
+        <p>The commonly used chain ID for <strong>zkSync Era Mainnet</strong> is <strong>324</strong>. Verify via zkSync docs and reputable network lists.</p>
       </div>
     </div>
 
     <div class="faq-item">
       <button class="faq-button" aria-expanded="false" aria-controls="f4" id="b4">
-        <h3>What RPC should I use for zkSync Era?</h3><span class="faq-plus">+</span>
+        <h3>How do I avoid fake tokens on zkSync Era?</h3><span class="faq-plus">+</span>
       </button>
       <div id="f4" class="faq-content" role="region" aria-labelledby="b4">
-        <p>A common official RPC is <span class="inline-code">https://mainnet.era.zksync.io</span>. If your wallet lags, switch RPC (from a trusted provider list) and verify on explorers.</p>
+        <p>Verify the token contract on the zkSync explorer, cross-check with reputable token lists/analytics, and don’t approve unknown routers.</p>
       </div>
     </div>
 
     <div class="faq-item">
       <button class="faq-button" aria-expanded="false" aria-controls="f5" id="b5">
-        <h3>What token pays gas on zkSync Era (for zkSync Bridge usage)?</h3><span class="faq-plus">+</span>
+        <h3>Why do swaps fail even when the quote looks fine?</h3><span class="faq-plus">+</span>
       </button>
       <div id="f5" class="faq-content" role="region" aria-labelledby="b5">
-        <p><strong>ETH</strong> pays gas on zkSync Era. Keep a buffer so you can approve, swap, retry, revoke, and withdraw.</p>
+        <p>Liquidity can change between quote and execution, slippage may be too tight, or you may not have enough ETH for gas. Verify revert info and try an alternate route.</p>
       </div>
     </div>
 
     <div class="faq-item">
       <button class="faq-button" aria-expanded="false" aria-controls="f6" id="b6">
-        <h3>Why are zkSync Bridge deposits “fast” but withdrawals “slow”?</h3><span class="faq-plus">+</span>
+        <h3>How do I reduce approval risk on zkSync Era DEXes?</h3><span class="faq-plus">+</span>
       </button>
       <div id="f6" class="faq-content" role="region" aria-labelledby="b6">
-        <p>Deposits move you into L2 after confirmations. Withdrawals require L2 batch finality and L1 verification/execution steps—so timing is measured in hours, not minutes.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <button class="faq-button" aria-expanded="false" aria-controls="f7" id="b7">
-        <h3>How long does a zkSync Bridge withdrawal take?</h3><span class="faq-plus">+</span>
-      </button>
-      <div id="f7" class="faq-content" role="region" aria-labelledby="b7">
-        <p>It depends on finality and batch processing. Official docs describe finality on the order of hours and note variability based on network activity and proof generation. Plan accordingly.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <button class="faq-button" aria-expanded="false" aria-controls="f8" id="b8">
-        <h3>Why don’t my funds show after using the zkSync Bridge?</h3><span class="faq-plus">+</span>
-      </button>
-      <div id="f8" class="faq-content" role="region" aria-labelledby="b8">
-        <p>Most often you’re on the wrong network/account, or your wallet UI is lagging. Switch to zkSync Era, then verify your address on the zkSync explorer. If explorer shows success, your funds are there.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <button class="faq-button" aria-expanded="false" aria-controls="f9" id="b9">
-        <h3>What explorer should I use for zkSync Bridge verification?</h3><span class="faq-plus">+</span>
-      </button>
-      <div id="f9" class="faq-content" role="region" aria-labelledby="b9">
-        <p>Use the official zkSync Era Block Explorer for L2 transactions and an Ethereum explorer (e.g., Etherscan) for L1 steps. Explorers are the source of truth.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <button class="faq-button" aria-expanded="false" aria-controls="f10" id="b10">
-        <h3>Is the zkSync Bridge safer than third-party bridges?</h3><span class="faq-plus">+</span>
-      </button>
-      <div id="f10" class="faq-content" role="region" aria-labelledby="b10">
-        <p>The official zkSync Bridge reduces third-party surface and has clearer documentation and verification paths. But any bridge action has risks—phishing and approvals remain the top avoidable threats.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <button class="faq-button" aria-expanded="false" aria-controls="f11" id="b11">
-        <h3>Can I bridge to a different destination address with the zkSync Bridge?</h3><span class="faq-plus">+</span>
-      </button>
-      <div id="f11" class="faq-content" role="region" aria-labelledby="b11">
-        <p>In most standard flows, you bridge to the connected wallet address. If you need funds on another address, bridge to yourself first, then transfer on the destination chain.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <button class="faq-button" aria-expanded="false" aria-controls="f12" id="b12">
-        <h3>What are the biggest risks when using the zkSync Bridge?</h3><span class="faq-plus">+</span>
-      </button>
-      <div id="f12" class="faq-content" role="region" aria-labelledby="b12">
-        <p>Phishing (fake bridge sites), malicious approvals, wrong-chain mistakes, and running out of gas (ETH) for retries/withdrawals. Use bookmarks, minimal approvals, and keep buffers.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <button class="faq-button" aria-expanded="false" aria-controls="f13" id="b13">
-        <h3>How do I revoke token approvals on zkSync Era?</h3><span class="faq-plus">+</span>
-      </button>
-      <div id="f13" class="faq-content" role="region" aria-labelledby="b13">
-        <p>Use an allowance tool like Revoke.cash and ensure you’re connected to zkSync Era. Revoke approvals you no longer need to reduce risk.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <button class="faq-button" aria-expanded="false" aria-controls="f14" id="b14">
-        <h3>My tx is “success” but the dApp still shows failed — what now?</h3><span class="faq-plus">+</span>
-      </button>
-      <div id="f14" class="faq-content" role="region" aria-labelledby="b14">
-        <p>This is usually UI/RPC caching. Trust explorer status, reconnect wallet, switch RPC, refresh token lists, and retry only when you’re sure the action hasn’t already executed.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <button class="faq-button" aria-expanded="false" aria-controls="f15" id="b15">
-        <h3>What should I do before bridging a large amount with zkSync Bridge?</h3><span class="faq-plus">+</span>
-      </button>
-      <div id="f15" class="faq-content" role="region" aria-labelledby="b15">
-        <p>Do a small test deposit, verify on explorers, confirm you can transact on zkSync Era, keep ETH buffers on both chains, and consider a hardware wallet for meaningful size.</p>
+        <p>Use limited approvals, revoke stale allowances, and only approve contracts you verified on the explorer and via reputable sources.</p>
       </div>
     </div>
 
@@ -873,11 +785,53 @@
 </main>
 
 <footer class="container" role="contentinfo" style="padding:2rem 0; border-top:1px solid var(--line); margin-top:2rem">
-  <p class="muted">© 2026 zkSync Bridge Guide. Educational content with a security-first operational focus.</p>
+  <p class="muted">© 2026 zkSync Era DEX Guide. Educational content with a security-first operational focus.</p>
 </footer>
 
+<script>
+  // Accessible FAQ accordion
+  (function(){
+    const items = document.querySelectorAll('.faq-item');
+    items.forEach((item) => {
+      const btn = item.querySelector('.faq-button');
+      const panel = item.querySelector('.faq-content');
+      const plus = item.querySelector('.faq-plus');
 
+      if(!btn || !panel) return;
 
+      btn.addEventListener('click', () => {
+        const isOpen = btn.getAttribute('aria-expanded') === 'true';
 
+        // close all
+        items.forEach((it) => {
+          const b = it.querySelector('.faq-button');
+          const p = it.querySelector('.faq-content');
+          const s = it.querySelector('.faq-plus');
+          if(!b || !p) return;
+          b.setAttribute('aria-expanded', 'false');
+          p.style.maxHeight = '0px';
+          p.classList.remove('open');
+          if(s) s.textContent = '+';
+        });
 
-</body></html>
+        // open clicked if it was closed
+        if(!isOpen){
+          btn.setAttribute('aria-expanded', 'true');
+          panel.classList.add('open');
+          panel.style.maxHeight = panel.scrollHeight + 'px';
+          if(plus) plus.textContent = '–';
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        if(expanded){
+          panel.style.maxHeight = panel.scrollHeight + 'px';
+        }
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
